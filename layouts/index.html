@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="home-hero">
+  <h1>{{ .Site.Title }}</h1>
+  <p class="tagline">{{ .Site.Params.description }}</p>
+</section>
+
+<section class="home-sections">
+  <a class="section-card gallery-card" href="{{ "/gallery/" | relURL }}">
+    <div class="section-card-icon">🖼</div>
+    <h2>Gallery</h2>
+    <p>Browse original artwork and photographs.</p>
+  </a>
+  <a class="section-card music-card" href="{{ "/music/" | relURL }}">
+    <div class="section-card-icon">🎵</div>
+    <h2>Music</h2>
+    <p>Listen to original compositions and tracks.</p>
+  </a>
+</section>
+
+{{ with .Content }}
+<section class="home-content">
+  {{ . }}
+</section>
+{{ end }}
+{{ end }}
