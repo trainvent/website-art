@@ -1,0 +1,24 @@
+{{ define "main" }}
+<article class="artwork">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.date }}<p class="artwork-date">{{ . | time.Format "January 2, 2006" }}</p>{{ end }}
+
+  {{ with .Params.image }}
+  <figure class="artwork-figure">
+    <img src="{{ . | relURL }}" alt="{{ $.Title }}">
+  </figure>
+  {{ end }}
+
+  {{ with .Content }}
+  <div class="artwork-description">{{ . }}</div>
+  {{ end }}
+
+  {{ with .Params.tags }}
+  <div class="tags">
+    {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+  </div>
+  {{ end }}
+
+  <a class="back-link" href="{{ "/gallery/" | relURL }}">← Back to Gallery</a>
+</article>
+{{ end }}

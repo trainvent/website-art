@@ -1,0 +1,18 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+
+<div class="music-list">
+  {{ range .Pages }}
+  <a class="music-item" href="{{ .RelPermalink }}">
+    <div class="music-item-icon">🎵</div>
+    <div class="music-item-info">
+      <div class="music-item-title">{{ .Title }}</div>
+      {{ with .Params.description }}<div class="music-item-desc">{{ . }}</div>{{ end }}
+    </div>
+  </a>
+  {{ else }}
+  <p class="empty-notice">No tracks yet — check back soon!</p>
+  {{ end }}
+</div>
+{{ end }}

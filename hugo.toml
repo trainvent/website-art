@@ -1,0 +1,21 @@
+baseURL = 'https://trainvent.github.io/website-art/'
+languageCode = 'en-us'
+title = 'Art & Music'
+
+[params]
+  description = 'A personal gallery of pictures and music.'
+  author = 'trainvent'
+
+[menu]
+  [[menu.main]]
+    name = 'Home'
+    url = '/'
+    weight = 1
+  [[menu.main]]
+    name = 'Gallery'
+    url = '/gallery/'
+    weight = 2
+  [[menu.main]]
+    name = 'Music'
+    url = '/music/'
+    weight = 3

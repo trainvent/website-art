@@ -1,0 +1,27 @@
+{{ define "main" }}
+<article class="track">
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.date }}<p class="track-date">{{ . | time.Format "January 2, 2006" }}</p>{{ end }}
+
+  {{ with .Params.audio }}
+  <div class="audio-player">
+    <audio controls>
+      <source src="{{ . | relURL }}" type="audio/mpeg">
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+  {{ end }}
+
+  {{ with .Content }}
+  <div class="track-description">{{ . }}</div>
+  {{ end }}
+
+  {{ with .Params.tags }}
+  <div class="tags">
+    {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
+  </div>
+  {{ end }}
+
+  <a class="back-link" href="{{ "/music/" | relURL }}">← Back to Music</a>
+</article>
+{{ end }}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .Content }}<div class="section-intro">{{ . }}</div>{{ end }}
+
+<div class="gallery-grid">
+  {{ range .Pages }}
+  <a class="gallery-item" href="{{ .RelPermalink }}">
+    {{ with .Params.thumbnail }}
+    <img src="{{ . | relURL }}" alt="{{ $.Title }}">
+    {{ else }}
+    <div class="gallery-placeholder">🖼</div>
+    {{ end }}
+    <div class="gallery-item-title">{{ .Title }}</div>
+  </a>
+  {{ else }}
+  <p class="empty-notice">No artwork yet — check back soon!</p>
+  {{ end }}
+</div>
+{{ end }}
